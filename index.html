@@ -2,105 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Wasteland Racing 3D</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#191a17" />
+    <meta
+      name="description"
+      content="Take the V8 Interceptor into Deadwater Basin. A cinematic 3D desert survival driving game with keyboard and touch controls."
+    />
+    <title>Wasteland Fury | Dustworks Interactive</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/images/badlands-hero.jpg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      href="/fonts/anton-400.ttf"
+      crossorigin
+    />
   </head>
-  <body>
-    <div id="game-container"></div>
-
-    <!-- Top Credit / Toast Bar -->
-    <div id="toast" class="toast hidden"></div>
-
-    <!-- Main Menu -->
-    <div id="menu-overlay" class="overlay">
-      <div class="menu-card">
-        <div class="badge">OVERDRIVE EDITION</div>
-        <h1>WASTELAND<span>RACING</span></h1>
-        <p class="subtitle">6 Vehicles &bull; 6 Mounted Guns &bull; 6 Gadgets &bull; Open World Conquest &bull; 4 Race Circuits</p>
-        <div class="credit-pill">Credits: <strong id="menu-credits">1,500</strong> CR</div>
-        <div class="menu-actions">
-          <button id="btn-openworld" class="btn primary">Open World Conquest</button>
-          <button id="btn-race-menu" class="btn accent">Race Mode (4 Levels)</button>
-          <button id="btn-garage" class="btn secondary">Garage &amp; Arsenal</button>
-        </div>
-        <div id="track-selector" class="track-grid hidden"></div>
-        <div class="controls-hint">Desktop: WASD / Arrows drive &bull; Space fire &bull; Shift nitro &bull; E gadget &bull; Mobile controls built-in</div>
-      </div>
-    </div>
-
-    <!-- Garage Modal -->
-    <div id="garage-overlay" class="overlay hidden">
-      <div class="garage-card">
-        <div class="garage-header">
-          <h2>GARAGE &amp; ARSENAL</h2>
-          <div class="credit-pill">Credits: <strong id="garage-credits">1,500</strong> CR</div>
-          <button id="btn-close-garage" class="btn secondary small">Back</button>
-        </div>
-        <div class="tabs">
-          <button class="tab active" data-tab="cars">Vehicles (6)</button>
-          <button class="tab" data-tab="guns">Mounted Guns (6)</button>
-          <button class="tab" data-tab="gadgets">Gadgets &amp; Skills (6)</button>
-        </div>
-        <div id="garage-grid" class="garage-grid"></div>
-      </div>
-    </div>
-
-    <!-- In-Game HUD -->
-    <div id="hud" class="hud hidden">
-      <div class="hud-top">
-        <div class="hud-stats">
-          <div class="stat-pill"><span class="label">CR</span> <span id="hud-credits">0</span></div>
-          <div id="hud-mode-info" class="stat-pill"></div>
-        </div>
-        <div class="hud-actions">
-          <button id="btn-hud-garage" class="btn secondary tiny">Garage</button>
-          <button id="btn-hud-menu" class="btn secondary tiny">Menu</button>
-        </div>
-      </div>
-
-      <div id="capture-bar" class="capture-bar hidden">
-        <div id="capture-label">Capturing Base...</div>
-        <div class="bar-track"><div id="capture-fill" class="bar-fill amber"></div></div>
-      </div>
-
-      <canvas id="minimap" width="130" height="130"></canvas>
-
-      <div class="hud-bottom">
-        <div class="bars">
-          <div class="bar-row"><span>HP</span><div class="bar-track"><div id="hp-fill" class="bar-fill green"></div></div><span id="hp-text">100</span></div>
-          <div class="bar-row"><span>NITRO</span><div class="bar-track"><div id="nitro-fill" class="bar-fill cyan"></div></div><span id="nitro-text">100</span></div>
-        </div>
-        <div class="speedo"><span id="speed-val">0</span><small>KM/H</small></div>
-      </div>
-
-      <!-- Mobile Touch Controls -->
-      <div class="mobile-controls">
-        <div class="mc-left">
-          <button id="mc-left" class="mc-btn">&larr;</button>
-          <button id="mc-right" class="mc-btn">&rarr;</button>
-        </div>
-        <div class="mc-right">
-          <button id="mc-gadget" class="mc-btn skill">EMP</button>
-          <button id="mc-fire" class="mc-btn fire">FIRE</button>
-          <button id="mc-nitro" class="mc-btn nitro">N2O</button>
-          <button id="mc-gas" class="mc-btn gas">GAS</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Race Finish Modal -->
-    <div id="finish-overlay" class="overlay hidden">
-      <div class="menu-card">
-        <h2 id="finish-title">RACE COMPLETE</h2>
-        <p id="finish-desc" class="subtitle"></p>
-        <div class="menu-actions">
-          <button id="btn-finish-next" class="btn primary">Next Level</button>
-          <button id="btn-finish-menu" class="btn secondary">Main Menu</button>
-        </div>
-      </div>
-    </div>
-
-    <script type="module" src="/src/main.js"></script>
+  <body style="margin: 0; background: #000; overflow: hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
